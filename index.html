@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Descubre la riqueza cultural, natural y gastronómica de Colombia: cultura, fauna y flora, festividades y gastronomía.">
+  <title>Discover Colombia | Cultura, fauna, festividades y gastronomía</title>
+  <link rel="stylesheet" href="discovercolombia.css">
+  <!-- Sin JavaScript, el submenú se muestra siempre para no ocultar enlaces -->
+  <noscript>
+    <style>
+      .submenu { display: block !important; position: static !important; }
+      .submenu-btn { display: none; }
+    </style>
+  </noscript>
+</head>
+
+<body>
+
+  <a class="saltar" href="#contenido" data-i18n="saltar">Saltar al contenido principal</a>
+
+  <header>
+    <a class="marca" href="#inicio">Discover Colombia</a>
+
+    <nav aria-label="Navegación principal" id="nav-principal">
+      <ul class="menu">
+        <li><a href="#inicio" data-i18n="nav_inicio">Inicio</a></li>
+
+        <!-- Menú desplegable: se abre con mouseover / mouseout, teclado y toque -->
+        <li class="tiene-submenu" id="item-categorias">
+          <button type="button" class="submenu-btn" id="btn-categorias"
+                  aria-expanded="false" aria-controls="submenu-categorias"
+                  data-i18n="nav_categorias">Categorías</button>
+          <ul class="submenu" id="submenu-categorias">
+            <li><a href="#cultura" data-i18n="nav_cultura">Cultura</a></li>
+            <li><a href="#fauna" data-i18n="nav_fauna">Fauna y Flora</a></li>
+            <li><a href="#festividades" data-i18n="nav_festividades">Festividades</a></li>
+            <li><a href="#gastronomia" data-i18n="nav_gastronomia">Gastronomía</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#galeria" data-i18n="nav_galeria">Galería</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+
+    <!-- Mensaje de bienvenida personalizado (hora del día + idioma) -->
+    <section class="bienvenida" aria-labelledby="saludo">
+      <div class="bienvenida-texto">
+        <p class="saludo" id="saludo" aria-live="polite"></p>
+        <p class="fecha" id="fecha-hoy"></p>
+      </div>
+      <div class="idiomas" role="group" aria-label="Idioma / Language / Langue">
+        <button type="button" class="btn-idioma" data-lang="es" aria-pressed="true" lang="es">Español</button>
+        <button type="button" class="btn-idioma" data-lang="en" aria-pressed="false" lang="en">English</button>
+        <button type="button" class="btn-idioma" data-lang="fr" aria-pressed="false" lang="fr">Français</button>
+      </div>
+    </section>
+
+    <section class="hero" id="inicio" aria-labelledby="titulo-hero">
+      <h1 id="titulo-hero" data-i18n="hero_titulo">Colombia se siente, Colombia se vive</h1>
+      <p data-i18n="hero_texto">
+        Descubre la riqueza cultural, natural y gastronómica
+        de uno de los países más diversos del mundo.
+      </p>
+    </section>
+
+    <!-- Slider de imágenes -->
+    <section class="galeria" id="galeria" aria-labelledby="titulo-galeria">
+      <h2 id="titulo-galeria" data-i18n="galeria_titulo">Galería de Colombia</h2>
+
+      <div class="slider" id="slider" role="group" aria-roledescription="carrusel" aria-label="Galería de Colombia">
+        <div class="slides" id="slides" aria-live="off">
+
+          <figure class="slide activa" aria-roledescription="diapositiva">
+            <img src="cultura.jpg" width="900" height="505"
+                 alt="Tres mujeres sonrientes con vestidos tradicionales amarillos, azules y rojos y frutas sobre la cabeza"
+                 data-i18n-alt="alt_cultura">
+            <figcaption data-i18n="cap_cultura">Cultura: colores y tradición</figcaption>
+          </figure>
+
+          <figure class="slide" aria-roledescription="diapositiva">
+            <img src="florayfauna.jpg" width="900" height="505" loading="lazy"
+                 alt="Dos guacamayas rojas con alas azules y amarillas posadas en una rama frente al follaje verde"
+                 data-i18n-alt="alt_fauna">
+            <figcaption data-i18n="cap_fauna">Fauna: las guacamayas de la selva</figcaption>
+          </figure>
+
+          <figure class="slide" aria-roledescription="diapositiva">
+            <img src="festividades.jpg" width="900" height="505" loading="lazy"
+                 alt="Figura gigante de un animal hecha con flores de colores mientras se prepara para un desfile de flores"
+                 data-i18n-alt="alt_fest">
+            <figcaption data-i18n="cap_fest">Festividades: la Feria de las Flores</figcaption>
+          </figure>
+
+          <figure class="slide" aria-roledescription="diapositiva">
+            <img src="gastronomia.jpg" width="900" height="505" loading="lazy"
+                 alt="Buñuelos y pandebonos dorados servidos con tazas de chocolate caliente sobre una mesa de madera"
+                 data-i18n-alt="alt_gastro">
+            <figcaption data-i18n="cap_gastro">Gastronomía: buñuelos con chocolate</figcaption>
+          </figure>
+        </div>
+
+        <!-- Controles: se muestran solo si JavaScript está activo -->
+        <div class="controles" id="controles" hidden>
+          <button type="button" class="ctrl" id="btn-prev" aria-label="Imagen anterior">&#10094;</button>
+          <button type="button" class="ctrl ctrl-pausa" id="btn-pausa" aria-label="Pausar presentación">&#10074;&#10074;</button>
+          <button type="button" class="ctrl" id="btn-next" aria-label="Imagen siguiente">&#10095;</button>
+        </div>
+
+        <div class="puntos" id="puntos" role="group" aria-label="Seleccionar imagen" hidden></div>
+        <p class="contador" id="contador" aria-live="off" hidden></p>
+      </div>
+    </section>
+
+    <section class="contenedor" aria-label="Categorías para conocer Colombia">
+
+      <article class="card" id="cultura" aria-labelledby="t-cultura">
+        <h2 class="cultura" id="t-cultura" data-i18n="cu_t">Cultura</h2>
+        <figure class="imagen">
+          <img src="cultura.jpg" width="900" height="505" loading="lazy"
+               alt="Tres mujeres sonrientes con vestidos tradicionales amarillos, azules y rojos y frutas sobre la cabeza"
+               data-i18n-alt="alt_cultura">
+        </figure>
+        <ul>
+          <li data-i18n="cu_1">Carnaval de Barranquilla</li>
+          <li data-i18n="cu_2">Danza y música tradicional</li>
+          <li data-i18n="cu_3">Arte y tradiciones</li>
+        </ul>
+      </article>
+
+      <article class="card" id="fauna" aria-labelledby="t-fauna">
+        <h2 class="fauna" id="t-fauna" data-i18n="fa_t">Fauna y Flora</h2>
+        <figure class="imagen">
+          <img src="florayfauna.jpg" width="900" height="505" loading="lazy"
+               alt="Dos guacamayas rojas con alas azules y amarillas posadas en una rama frente al follaje verde"
+               data-i18n-alt="alt_fauna">
+        </figure>
+        <ul>
+          <li data-i18n="fa_1">Guacamayas</li>
+          <li data-i18n="fa_2">Selva amazónica</li>
+          <li data-i18n="fa_3">Biodiversidad única</li>
+        </ul>
+      </article>
+
+      <article class="card" id="festividades" aria-labelledby="t-festividades">
+        <h2 class="festividades" id="t-festividades" data-i18n="fe_t">Festividades</h2>
+        <figure class="imagen">
+          <img src="festividades.jpg" width="900" height="505" loading="lazy"
+               alt="Figura gigante de un animal hecha con flores de colores mientras se prepara para un desfile de flores"
+               data-i18n-alt="alt_fest">
+        </figure>
+        <ul>
+          <li data-i18n="fe_1">Carnaval de Barranquilla</li>
+          <li data-i18n="fe_2">Feria de las Flores</li>
+          <li data-i18n="fe_3">Festival Vallenato</li>
+        </ul>
+      </article>
+
+      <article class="card" id="gastronomia" aria-labelledby="t-gastronomia">
+        <h2 class="gastronomia" id="t-gastronomia" data-i18n="ga_t">Gastronomía</h2>
+        <figure class="imagen">
+          <img src="gastronomia.jpg" width="900" height="505" loading="lazy"
+               alt="Buñuelos y pandebonos dorados servidos con tazas de chocolate caliente sobre una mesa de madera"
+               data-i18n-alt="alt_gastro">
+        </figure>
+        <ul>
+          <li data-i18n="ga_1">Bandeja Paisa</li>
+          <li data-i18n="ga_2">Ajiaco</li>
+          <li data-i18n="ga_3">Arepas</li>
+        </ul>
+      </article>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>© Discover Colombia 2026</p>
+  </footer>
+
+  <!-- JavaScript externo -->
+  <script src="script.js"></script>
+</body>
+</html>
